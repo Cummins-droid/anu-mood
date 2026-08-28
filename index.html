@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Anu — Creative Digital Space</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #08090d;
+  --card: #11131a;
+  --card2: #161923;
+  --text: #f5f7ff;
+  --muted: #9298aa;
+  --line: rgba(255,255,255,.09);
+  --accent: #8b5cf6;
+  --accent2: #ec4899;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: .3s;
+}
+
+body.light {
+  --bg: #f7f7fb;
+  --card: #ffffff;
+  --card2: #f0f1f7;
+  --text: #11131a;
+  --muted: #646978;
+  --line: rgba(0,0,0,.08);
+}
+
+/* NAVBAR */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 20px 7%;
+
+  background: rgba(8,9,13,.72);
+  backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid var(--line);
+}
+
+.light nav {
+  background: rgba(247,247,251,.75);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: .25s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+
+  padding: 150px 7% 80px;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+
+  background: radial-gradient(circle,
+    rgba(139,92,246,.22),
+    transparent 70%
+  );
+
+  top: 5%;
+  right: -10%;
+
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 50px;
+
+  color: var(--muted);
+  font-size: 13px;
+
+  background: rgba(255,255,255,.03);
+
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #22c55e;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1;
+  letter-spacing: -5px;
+  margin-bottom: 25px;
+}
+
+.gradient {
+  background: linear-gradient(
+    90deg,
+    #a78bfa,
+    #ec4899,
+    #f59e0b
+  );
+
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 620px;
+
+  color: var(--muted);
+
+  font-size: 18px;
+  line-height: 1.8;
+
+  margin-bottom: 35px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 22px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: .25s;
+}
+
+.primary {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.secondary {
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* SECTION */
+
+section {
+  padding: 100px 7%;
+}
+
+.section-head {
+  max-width: 700px;
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.section-head h2 {
+  font-size: clamp(32px, 5vw, 50px);
+  letter-spacing: -2px;
+  margin-bottom: 15px;
+}
+
+.section-head p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  padding: 35px 25px;
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.stat strong {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 7px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* PROJECTS */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.project {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+
+  padding: 25px;
+
+  min-height: 300px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition: .3s;
+
+  overflow: hidden;
+  position: relative;
+}
+
+.project:hover {
+  transform: translateY(-8px);
+  border-color: rgba(139,92,246,.5);
+}
+
+.project-number {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.project-icon {
+  font-size: 38px;
+  margin: 20px 0;
+}
+
+.project h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.project-link {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill {
+  padding: 10px 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+  background: var(--card);
+
+  font-size: 13px;
+}
+
+/* FEATURE */
+
+.feature {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(139,92,246,.15),
+      rgba(236,72,153,.07)
+    );
+
+  border: 1px solid var(--line);
+  border-radius: 25px;
+
+  padding: 60px;
+
+  text-align: center;
+}
+
+.feature h2 {
+  font-size: clamp(30px,5vw,55px);
+  letter-spacing: -2px;
+  margin-bottom: 15px;
+}
+
+.feature p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+/* CONTACT */
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.contact-info p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input,
+textarea {
+  width: 100%;
+
+  padding: 15px;
+
+  background: var(--card);
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  color: var(--text);
+
+  font-family: inherit;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+textarea {
+  height: 140px;
+  resize: vertical;
+}
+
+form button {
+  border: none;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 7%;
+
+  border-top: 1px solid var(--line);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+  nav {
+    padding: 17px 5%;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  section {
+    padding: 75px 5%;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .stat:nth-child(2) {
+    border-right: none;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid,
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .feature {
+    padding: 40px 20px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+  <div class="logo">
+    anu<span>.</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="theme" onclick="toggleTheme()" id="theme">
+      ☾
+    </button>
+  </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="glow"></div>
+
+  <div class="hero-content reveal">
+
+    <div class="badge">
+      <span class="dot"></span>
+      Available for creative ideas
+    </div>
+
+    <h1>
+      A digital space
+      <br>
+      built with <span class="gradient">intention.</span>
+    </h1>
+
+    <p>
+      Welcome to a carefully designed corner of the internet.
+      Clean interfaces, thoughtful experiences and a little
+      personality — all in one place.
+    </p>
+
+    <div class="buttons">
+
+      <a href="#work" class="btn primary">
+        Explore work →
+      </a>
+
+      <a href="#contact" class="btn secondary">
+        Get in touch
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section style="padding-top:0">
+
+<div class="stats reveal">
+
+  <div class="stat">
+    <strong>01</strong>
+    <span>Creative direction</span>
+  </div>
+
+  <div class="stat">
+    <strong>03</strong>
+    <span>Featured concepts</span>
+  </div>
+
+  <div class="stat">
+    <strong>24/7</strong>
+    <span>Ideas in progress</span>
+  </div>
+
+  <div class="stat">
+    <strong>∞</strong>
+    <span>Room to imagine</span>
+  </div>
+
+</div>
+
+</section>
+
+
+<!-- WORK -->
+
+<section id="work">
+
+  <div class="section-head reveal">
+
+    <div class="eyebrow">
+      Selected work
+    </div>
+
+    <h2>
+      Ideas turned into experiences.
+    </h2>
+
+    <p>
+      A small collection of digital concepts designed
+      around simplicity, interaction and personality.
+    </p>
+
+  </div>
+
+
+  <div class="projects">
+
+    <article class="project reveal">
+
+      <div>
+
+        <div class="project-number">
+          01 / EXPERIENCE
+        </div>
+
+        <div class="project-icon">
+          ✦
+        </div>
+
+        <h3>
+          Aurora
+        </h3>
+
+        <p>
+          A futuristic visual experience inspired by
+          light, space and atmospheric gradients.
+        </p>
+
+      </div>
+
+      <a href="#contact" class="project-link">
+        View concept →
+      </a>
+
+    </article>
+
+
+    <article class="project reveal">
+
+      <div>
+
+        <div class="project-number">
+          02 / INTERFACE
+        </div>
+
+        <div class="project-icon">
+          ◈
+        </div>
+
+        <h3>
+          Minimal
+        </h3>
+
+        <p>
+          A clean interface concept where typography,
+          spacing and motion do the heavy lifting.
+        </p>
+
+      </div>
+
+      <a href="#contact" class="project-link">
+        View concept →
+      </a>
+
+    </article>
+
+
+    <article class="project reveal">
+
+      <div>
+
+        <div class="project-number">
+          03 / EXPERIMENT
+        </div>
+
+        <div class="project-icon">
+          ◎
+        </div>
+
+        <h3>
+          Orbit
+        </h3>
+
+        <p>
+          An interactive digital experiment exploring
+          movement, curiosity and discovery.
+        </p>
+
+      </div>
+
+      <a href="#contact" class="project-link">
+        View concept →
+      </a>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="about-grid">
+
+    <div class="section-head reveal">
+
+      <div class="eyebrow">
+        About
+      </div>
+
+      <h2>
+        Simple ideas.
+        <br>
+        Beautiful execution.
+      </h2>
+
+    </div>
+
+
+    <div class="about-text reveal">
+
+      <p>
+        This space is built around a simple idea:
+        technology doesn't have to feel cold or complicated.
+      </p>
+
+      <p>
+        The best digital experiences combine clarity,
+        personality and a reason for people to stay.
+      </p>
+
+      <div class="skills">
+
+        <span class="skill">Design</span>
+        <span class="skill">Creativity</span>
+        <span class="skill">Web</span>
+        <span class="skill">Ideas</span>
+        <span class="skill">Storytelling</span>
+        <span class="skill">Experience</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FEATURE -->
+
+<section>
+
+  <div class="feature reveal">
+
+    <div class="eyebrow">
+      The philosophy
+    </div>
+
+    <h2>
+      Make it memorable.
+    </h2>
+
+    <p>
+      Because the internet is full of websites.
+      The ones people remember are the ones that
+      make them feel something.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <div class="contact">
+
+    <div class="contact-info reveal">
+
+      <div class="eyebrow">
+        Contact
+      </div>
+
+      <h2>
+        Have an idea?
+      </h2>
+
+      <p>
+        Tell me what's on your mind.
+        This little interface is ready for the next idea.
+      </p>
+
+    </div>
+
+
+    <form class="reveal" onsubmit="sendMessage(event)">
+
+      <input
+        type="text"
+        placeholder="Your name"
+        required
+      >
+
+      <input
+        type="email"
+        placeholder="Your email"
+        required
+      >
+
+      <textarea
+        placeholder="Tell me about your idea..."
+        required
+      ></textarea>
+
+      <button class="btn primary" type="submit">
+        Send message →
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <span>
+    © 2026 anu. All rights reserved.
+  </span>
+
+  <span>
+    Designed with curiosity ✦
+  </span>
+
+</footer>
+
+
+<script>
+
+/* DARK / LIGHT MODE */
+
+function toggleTheme() {
+
+  document.body.classList.toggle("light");
+
+  const button =
+    document.getElementById("theme");
+
+  if(document.body.classList.contains("light")) {
+    button.innerHTML = "☀";
+  } else {
+    button.innerHTML = "☾";
+  }
+
+}
+
+
+/* CONTACT FORM */
+
+function sendMessage(event) {
+
+  event.preventDefault();
+
+  alert(
+    "Thanks! Your message has been received. ✦"
+  );
+
+  event.target.reset();
+
+}
+
+
+/* SCROLL ANIMATIONS */
+
+const observer =
+  new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+
+document
+  .querySelectorAll(".reveal")
+  .forEach(element => {
+
+    observer.observe(element);
+
+  });
+
+</script>
+
+</body>
+  </html>
